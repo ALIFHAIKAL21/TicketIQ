@@ -19,10 +19,11 @@
           <span class="brand-mark">T</span>
           <span>Ticket<span class="brand-accent">IQ</span></span>
         </a>
-        <p class="eyebrow">SUPPORT OPERATIONS</p>
-        <h1 id="login-title">Welcome back</h1>
+        <p class="eyebrow">INTERNAL CUSTOMER SUPPORT INBOX</p>
+        <h1 id="login-title">Turn customer issues into owned work.</h1>
         <p class="muted">
-          Sign in to triage tickets and keep your workspace moving.
+          TicketIQ helps support teams classify incoming requests, prioritize
+          deadlines, assign an owner, and track each issue through resolution.
         </p>
         <form id="login-form" class="form-stack">
           <label for="login-email">Work email</label>
@@ -50,22 +51,36 @@
           </button>
         </form>
         <p class="login-footnote">
-          Access is limited to members of your TicketIQ workspace.
+          Team-only workspace. Customer messages are entered by support staff.
         </p>
       </section>
       <aside class="login-aside" aria-label="TicketIQ overview">
         <div class="aside-orb aside-orb-one"></div>
         <div class="aside-orb aside-orb-two"></div>
         <div class="aside-content">
-          <span class="aside-kicker">AI-ASSISTED SUPPORT</span>
-          <h2>Every ticket.<br />A clearer next step.</h2>
+          <span class="aside-kicker">A CLEARER SUPPORT WORKFLOW</span>
+          <h2>From customer message to resolved ticket.</h2>
           <p>
-            Keep urgency, ownership, and resolution history in one focused
-            workspace.
+            TicketIQ is an internal inbox for support teams. ML suggests the
+            category, urgency rules set priority, and your agents own the
+            resolution.
           </p>
-          <div class="aside-stat">
-            <span class="aside-stat-icon" aria-hidden="true">&#10003;</span>
-            <span>One queue, from intake to resolution</span>
+          <div class="login-flow">
+            <div class="login-flow-step">
+              <span>01</span>
+              <strong>Capture</strong>
+              <small>Log the customer issue</small>
+            </div>
+            <div class="login-flow-step">
+              <span>02</span>
+              <strong>Triage</strong>
+              <small>Classify and prioritize</small>
+            </div>
+            <div class="login-flow-step">
+              <span>03</span>
+              <strong>Resolve</strong>
+              <small>Assign, act, and track</small>
+            </div>
           </div>
         </div>
         <span class="aside-caption">TICKETIQ WORKSPACE</span>
@@ -85,11 +100,27 @@
         </div>
 
         <nav class="side-nav" aria-label="Main navigation">
-          <a class="side-link is-active" href="#queue">
+          <button
+            class="side-link is-active"
+            type="button"
+            data-view="queue"
+            aria-label="Inbox"
+            title="Inbox"
+          >
             <span class="nav-icon" aria-hidden="true">&#9638;</span>
-            <span>Ticket queue</span>
+            <span>Inbox</span>
             <span id="nav-open-count" class="nav-count">0</span>
-          </a>
+          </button>
+          <button
+            class="side-link"
+            type="button"
+            data-view="team"
+            aria-label="Support team"
+            title="Support team"
+          >
+            <span class="nav-icon" aria-hidden="true">&#9787;</span>
+            <span>Team</span>
+          </button>
           <a class="side-link" href="/api-docs" target="_blank" rel="noreferrer">
             <span class="nav-icon" aria-hidden="true">&#8644;</span>
             <span>API documentation</span>
@@ -129,7 +160,7 @@
           <div class="breadcrumb">
             <span>Workspace</span>
             <span class="breadcrumb-separator">/</span>
-            <strong>Ticket queue</strong>
+            <strong id="breadcrumb-current">Inbox</strong>
           </div>
           <div class="topbar-actions">
             <span id="service-status" class="service-status">
@@ -143,18 +174,59 @@
         </header>
 
         <div class="page-content">
+          <section id="queue-view" class="app-view" data-app-view="queue">
           <section class="page-heading">
             <div>
-              <p class="eyebrow">YOUR TEAM INBOX</p>
-              <h1>Support overview</h1>
+              <p class="eyebrow">INTERNAL CUSTOMER SUPPORT OPERATIONS</p>
+              <h1>Customer issues, owned and moving.</h1>
               <p class="muted">
-                Triage customer requests and move each ticket forward.
+                Turn customer messages into prioritized work, assign an agent,
+                and track every ticket to resolution.
               </p>
             </div>
             <button id="new-ticket-button" class="button button-primary" type="button">
               <span class="plus-icon" aria-hidden="true">+</span>
               New ticket
             </button>
+          </section>
+
+          <section class="workflow-banner" aria-labelledby="workflow-title">
+            <div class="workflow-intro">
+              <span class="workflow-mark" aria-hidden="true">&#10022;</span>
+              <div>
+                <p class="eyebrow">HOW TICKETIQ WORKS</p>
+                <h2 id="workflow-title">One clear path from intake to resolution</h2>
+                <p>
+                  Your team enters customer requests here; TicketIQ is not a
+                  customer-facing chat or email portal.
+                </p>
+              </div>
+            </div>
+            <div class="workflow-steps">
+              <div class="workflow-step">
+                <span class="workflow-step-number">1</span>
+                <div>
+                  <strong>Capture</strong>
+                  <span>Record the customer's issue</span>
+                </div>
+              </div>
+              <span class="workflow-arrow" aria-hidden="true">&rarr;</span>
+              <div class="workflow-step">
+                <span class="workflow-step-number">2</span>
+                <div>
+                  <strong>Smart triage</strong>
+                  <span>ML suggests category; rules set urgency</span>
+                </div>
+              </div>
+              <span class="workflow-arrow" aria-hidden="true">&rarr;</span>
+              <div class="workflow-step">
+                <span class="workflow-step-number">3</span>
+                <div>
+                  <strong>Own & resolve</strong>
+                  <span>Assign, update status, keep a history</span>
+                </div>
+              </div>
+            </div>
           </section>
 
           <section id="summary-grid" class="summary-grid" aria-label="Queue summary">
@@ -190,6 +262,22 @@
               <strong id="summary-overdue" class="summary-value">--</strong>
               <span class="summary-caption">Past resolution deadline</span>
             </article>
+            <article class="summary-card">
+              <div class="summary-topline">
+                <span class="summary-label">Resolved</span>
+                <span class="summary-icon icon-green" aria-hidden="true">&#10003;</span>
+              </div>
+              <strong id="summary-resolved" class="summary-value">--</strong>
+              <span class="summary-caption">Completed tickets</span>
+            </article>
+            <article class="summary-card">
+              <div class="summary-topline">
+                <span class="summary-label">Fallback triage</span>
+                <span class="summary-icon icon-violet" aria-hidden="true">&#9888;</span>
+              </div>
+              <strong id="summary-fallback" class="summary-value">--</strong>
+              <span class="summary-caption">ML was unavailable at intake</span>
+            </article>
           </section>
 
           <section id="queue" class="queue-panel" aria-labelledby="queue-title">
@@ -199,7 +287,7 @@
                   <h2 id="queue-title">Ticket queue</h2>
                   <span id="queue-total" class="total-pill">0</span>
                 </div>
-                <p class="muted">High urgency first, then the newest tickets.</p>
+                <p class="muted">Work is prioritized by urgency, then by newest first.</p>
               </div>
               <button
                 id="refresh-button"
@@ -269,6 +357,20 @@
                   <option value="false">On track</option>
                 </select>
               </label>
+              <label class="filter-select">
+                <span class="visually-hidden">Filter by assignee</span>
+                <select id="filter-assignee" name="assigneeId">
+                  <option value="">All owners</option>
+                </select>
+              </label>
+              <label class="filter-select filter-select-narrow">
+                <span class="visually-hidden">Filter by ML fallback</span>
+                <select id="filter-fallback" name="isFallback">
+                  <option value="">All triage</option>
+                  <option value="false">ML classified</option>
+                  <option value="true">Fallback</option>
+                </select>
+              </label>
               <button id="clear-filters" class="clear-filters" type="reset">
                 Clear
               </button>
@@ -299,6 +401,57 @@
                 </button>
               </div>
             </footer>
+          </section>
+          </section>
+
+          <section id="team-view" class="app-view" data-app-view="team" hidden>
+            <section class="team-heading">
+              <div>
+                <p class="eyebrow">PEOPLE BEHIND THE QUEUE</p>
+                <h2>Support team</h2>
+                <p class="muted">
+                  Admins can invite team members and manage assignment
+                  availability. Agents share this workspace's support queue.
+                </p>
+              </div>
+              <button id="invite-agent-button" class="button button-primary" type="button" hidden>
+                <span class="plus-icon" aria-hidden="true">+</span>
+                Invite agent
+              </button>
+            </section>
+            <div class="team-context">
+              <strong>Two roles, one team inbox</strong>
+              <span>
+                Admins invite members and manage assignment availability;
+                agents handle tickets. Both roles can work in this workspace.
+              </span>
+            </div>
+            <section class="queue-panel team-panel" aria-labelledby="team-list-title">
+              <div class="queue-heading">
+                <div>
+                  <div class="section-title-row">
+                    <h2 id="team-list-title">Workspace agents</h2>
+                    <span id="team-total" class="total-pill">0</span>
+                  </div>
+                  <p class="muted">Active agents can be assigned new tickets.</p>
+                </div>
+                <button id="refresh-team-button" class="button button-quiet" type="button">
+                  Refresh
+                </button>
+              </div>
+              <div class="team-columns" aria-hidden="true">
+                <span>Agent</span>
+                <span>Account</span>
+                <span>Assignment status</span>
+                <span>Action</span>
+              </div>
+              <div id="team-list" class="team-list" aria-live="polite">
+                <div class="queue-loading">
+                  <span class="spinner"></span>
+                  Loading workspace agents...
+                </div>
+              </div>
+            </section>
           </section>
           <footer class="page-footer">
             <span>TicketIQ Support Workspace</span>
@@ -351,6 +504,48 @@
             Cancel
           </button>
           <button class="button button-primary" type="submit">Create ticket</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="invite-dialog" class="modal" aria-labelledby="invite-title">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">WORKSPACE ADMIN</p>
+          <h2 id="invite-title">Add a support agent</h2>
+        </div>
+        <button
+          class="icon-button"
+          type="button"
+          data-close-dialog="invite-dialog"
+          aria-label="Close dialog"
+        >&times;</button>
+      </div>
+      <p class="muted modal-intro">
+        This creates an agent login and adds them to this workspace's assignment list.
+      </p>
+      <form id="invite-form" class="form-stack">
+        <label for="invite-name">Agent name</label>
+        <input id="invite-name" name="displayName" minlength="2" maxlength="100" required />
+        <label for="invite-email">Work email</label>
+        <input id="invite-email" name="email" type="email" maxlength="254" required />
+        <label for="invite-password">Temporary password</label>
+        <input
+          id="invite-password"
+          name="password"
+          type="password"
+          minlength="12"
+          maxlength="128"
+          autocomplete="new-password"
+          required
+        />
+        <p class="muted">Use 12–128 characters. Share credentials securely.</p>
+        <p id="invite-error" class="form-error" role="alert" hidden></p>
+        <div class="modal-actions">
+          <button class="button button-quiet" type="button" data-close-dialog="invite-dialog">
+            Cancel
+          </button>
+          <button class="button button-primary" type="submit">Create agent account</button>
         </div>
       </form>
     </dialog>

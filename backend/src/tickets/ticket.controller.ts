@@ -241,6 +241,21 @@ export class TicketController {
     );
   }
 
+  @Get(':id/notes')
+  @ApiOperation({ summary: 'List private support-team notes for a ticket' })
+  @ApiParam({ name: 'id', format: 'uuid' })
+  @ApiOkResponse({ type: TicketNoteResponseDto, isArray: true })
+  @ApiNotFoundResponse({
+    description: 'The ticket does not exist.',
+    type: ApiErrorResponseDto,
+  })
+  findNotes(
+    @Param('id', ParseUUIDPipe) id: string,
+    @CurrentUser() user: AuthenticatedUser,
+  ) {
+    return this.ticketService.findNotes(id, user.workspaceId);
+  }
+
   @Patch(':id/category')
   @ApiOperation({
     summary: 'Correct the final category without changing the ML prediction',

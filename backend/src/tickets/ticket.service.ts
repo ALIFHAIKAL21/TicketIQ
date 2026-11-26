@@ -354,6 +354,21 @@ export class TicketService {
     });
   }
 
+  async findNotes(ticketId: string, workspaceId: string) {
+    const ticket = await this.prisma.ticket.findFirst({
+      where: { id: ticketId, workspaceId },
+      select: { id: true },
+    });
+    if (!ticket) {
+      throw new NotFoundException(`Ticket with ID ${ticketId} not found`);
+    }
+
+    return this.prisma.ticketNote.findMany({
+      where: { ticketId, workspaceId },
+      orderBy: [{ createdAt: 'asc' }, { id: 'asc' }],
+    });
+  }
+
   async correctCategory(
     ticketId: string,
     dto: CreateTicketCategoryCorrectionDto,

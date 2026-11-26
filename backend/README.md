@@ -1,8 +1,22 @@
-# TicketIQ Backend
+# TicketIQ Support Workspace
 
-NestJS REST API untuk support inbox TicketIQ. FastAPI mengklasifikasikan
-kategori dan urgency; NestJS menyimpan tiket, mengelola workflow, dan membatasi
-data ke workspace milik user yang sedang login.
+TicketIQ adalah **inbox internal untuk tim customer support**. Agent mencatat
+keluhan pelanggan sebagai tiket; TicketIQ membantu memilah dan memprioritaskan
+antrean, menetapkan pemilik, serta melacak pekerjaan sampai selesai. Ini bukan
+portal pelanggan dan belum terhubung langsung ke email atau live chat.
+
+### Alur produk
+
+1. Agent memasukkan judul dan isi masalah pelanggan.
+2. FastAPI/DistilBERT menyarankan category; rule menghitung urgency.
+3. NestJS menyimpan tiket, menghitung SLA, dan menempatkannya di antrean.
+4. Tim menetapkan agent, menambah catatan internal, dan mengubah status.
+5. Activity history menyimpan jejak perubahan; admin dapat mengoreksi category
+   tanpa menghapus prediksi ML awal.
+
+Jika FastAPI tidak tersedia, tiket tetap tersimpan sebagai `UNCLASSIFIED` /
+`Medium` dan diberi tanda fallback. NestJS menangani auth, role, workspace,
+validasi, workflow, dan persistence; FastAPI hanya mengklasifikasikan.
 
 ## Stack
 
@@ -90,10 +104,12 @@ Endpoint lain memerlukan access token bearer. Gunakan
 `BOOTSTRAP_ADMIN_EMAIL` dan `BOOTSTRAP_ADMIN_PASSWORD` untuk login, lalu klik
 **Authorize** di Swagger dan masukkan token.
 
-Dashboard visual minimal tersedia di [`http://localhost:3000`](http://localhost:3000).
+Dashboard visual tersedia di [`http://localhost:3000`](http://localhost:3000).
 Dashboard ini disajikan langsung oleh NestJS dari `public/` dan memakai
 JavaScript browser biasa untuk memanggil API yang sama; tidak ada framework
-frontend atau proses build frontend tambahan.
+frontend atau proses build frontend tambahan. Sidebar **Inbox** berisi antrean
+dan alur tiket. Sidebar **Team** menampilkan agent; admin dapat mengundang agent
+login-enabled serta mengatur ketersediaan assignment.
 
 ### Login dan autentikasi API
 
@@ -140,6 +156,7 @@ login. Public self-registration tidak tersedia.
 | `PATCH` | `/tickets/:id/assignee` | Bearer | Assign/unassign agent satu workspace |
 | `PATCH` | `/tickets/:id/status` | Bearer | Ubah status dan catat activity |
 | `POST` | `/tickets/:id/notes` | Bearer | Tambahkan catatan internal |
+| `GET` | `/tickets/:id/notes` | Bearer | Baca catatan internal |
 | `PATCH` | `/tickets/:id/category` | Bearer | Koreksi category tanpa menimpa prediksi |
 | `GET` | `/tickets/:id/activity` | Bearer | Baca riwayat activity append-only |
 

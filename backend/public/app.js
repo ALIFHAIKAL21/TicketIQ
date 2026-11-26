@@ -47,6 +47,12 @@
     createError: document.getElementById('create-error'),
     ticketDialog: document.getElementById('ticket-dialog'),
     ticketDetail: document.getElementById('ticket-detail'),
+    teamList: document.getElementById('team-list'),
+    teamTotal: document.getElementById('team-total'),
+    inviteDialog: document.getElementById('invite-dialog'),
+    inviteForm: document.getElementById('invite-form'),
+    inviteError: document.getElementById('invite-error'),
+    inviteAgentButton: document.getElementById('invite-agent-button'),
     toastRegion: document.getElementById('toast-region'),
   };
 
@@ -150,6 +156,7 @@
     state.user = user;
     elements.loginScreen.hidden = true;
     elements.workspace.hidden = false;
+    elements.inviteAgentButton.hidden = user.role !== 'ADMIN';
     elements.userName.textContent = user.displayName;
     elements.userRole.textContent = user.role;
     elements.userAvatar.textContent = user.displayName.trim().charAt(0).toUpperCase();
@@ -210,6 +217,8 @@
       ['urgency', document.getElementById('filter-urgency').value],
       ['category', document.getElementById('filter-category').value],
       ['overdue', document.getElementById('filter-overdue').value],
+      ['assigneeId', document.getElementById('filter-assignee').value],
+      ['isFallback', document.getElementById('filter-fallback').value],
     ];
     for (const [key, value] of filters) {
       if (value) params.set(key, value);
@@ -227,6 +236,7 @@
     ]);
 
     state.agents = agents;
+    renderAssigneeFilter(agents);
     state.totalPages = Math.max(1, ticketPage.totalPages || 1);
     state.page = ticketPage.page || state.page;
     document.getElementById('summary-open').textContent =
@@ -234,6 +244,10 @@
     document.getElementById('summary-high').textContent = String(summary.openHighUrgency);
     document.getElementById('summary-unassigned').textContent = String(summary.unassigned);
     document.getElementById('summary-overdue').textContent = String(summary.overdue);
+    document.getElementById('summary-resolved').textContent = String(
+      summary.byStatus?.RESOLVED || 0,
+    );
+    document.getElementById('summary-fallback').textContent = String(summary.fallback);
     document.getElementById('nav-open-count').textContent =
       String((summary.byStatus?.NEW || 0) + (summary.byStatus?.IN_PROGRESS || 0));
     elements.queueTotal.textContent = String(ticketPage.total);
@@ -244,6 +258,92 @@
     renderTickets(ticketPage.data || []);
     elements.ticketList.setAttribute('aria-busy', 'false');
     refreshServiceStatus();
+  }
+
+  function renderAssigneeFilter(agents) {
+    const select = document.getElementById('filter-assignee');
+    const selected = select.value;
+    select.innerHTML = `
+      <option value="">All owners</option>
+      ${agents
+        .map(
+          (agent) =>
+            `<option value="${escapeHtml(agent.id)}">${escapeHtml(agent.displayName)}${agent.isActive ? '' : ' (inactive)'}</option>`,
+        )
+        .join('')}
+    `;
+    if (agents.some((agent) => agent.id === selected)) select.value = selected;
+  }
+
+  async function loadTeam() {
+    elements.teamList.setAttribute('aria-busy', 'true');
+    const agents = await api('/agents');
+    state.agents = agents;
+    elements.teamTotal.textContent = String(agents.length);
+    renderTeam(agents);
+    elements.teamList.setAttribute('aria-busy', 'false');
+  }
+
+  function renderTeam(agents) {
+    if (!agents.length) {
+      elements.teamList.innerHTML = `
+        <div class="queue-empty">
+          <strong>No agents in this workspace yet</strong>
+          <span>An admin can invite the first support agent.</span>
+        </div>
+      `;
+      return;
+    }
+
+    const isAdmin = state.user?.role === 'ADMIN';
+    elements.teamList.innerHTML = agents
+      .map(
+        (agent) => `
+          <article class="team-row">
+            <div class="team-agent">
+              <span class="team-avatar">${escapeHtml(agent.displayName.trim().charAt(0).toUpperCase())}</span>
+              <span>
+                <strong>${escapeHtml(agent.displayName)}</strong>
+                <small>${escapeHtml(agent.email)}</small>
+              </span>
+            </div>
+            <span class="team-account ${agent.userId ? 'account-enabled' : 'account-directory'}">
+              ${agent.userId ? 'Login enabled' : 'Directory only'}
+            </span>
+            <span class="team-state ${agent.isActive ? 'agent-active' : 'agent-inactive'}">
+              <span></span>${agent.isActive ? 'Available for assignment' : 'Not assignable'}
+            </span>
+            <span class="team-action">
+              ${
+                isAdmin
+                  ? `<button
+                      class="button button-quiet agent-toggle"
+                      type="button"
+                      data-toggle-agent="${escapeHtml(agent.id)}"
+                      data-next-active="${agent.isActive ? 'false' : 'true'}"
+                    >${agent.isActive ? 'Pause assignment' : 'Reactivate'}</button>`
+                  : '<span class="muted">Admin only</span>'
+              }
+            </span>
+          </article>
+        `,
+      )
+      .join('');
+  }
+
+  function switchView(view) {
+    const nextView = view === 'team' ? 'team' : 'queue';
+    document.querySelectorAll('[data-app-view]').forEach((section) => {
+      section.hidden = section.dataset.appView !== nextView;
+    });
+    document.querySelectorAll('[data-view]').forEach((button) => {
+      const active = button.dataset.view === nextView;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-current', active ? 'page' : 'false');
+    });
+    document.getElementById('breadcrumb-current').textContent =
+      nextView === 'team' ? 'Support team' : 'Inbox';
+    if (nextView === 'team') run(loadTeam);
   }
 
   async function refreshServiceStatus() {
@@ -347,6 +447,29 @@
     `;
   }
 
+  function renderNotes(notes) {
+    if (!notes.length) {
+      return '<p class="notes-empty">No internal notes yet. Add a private update for your team.</p>';
+    }
+    return `
+      <div class="note-list">
+        ${notes
+          .map(
+            (note) => `
+              <article class="internal-note">
+                <div class="internal-note-heading">
+                  <strong>${escapeHtml(note.authorName)}</strong>
+                  <time datetime="${escapeHtml(note.createdAt)}">${escapeHtml(dateLabel(note.createdAt))}</time>
+                </div>
+                <p>${escapeHtml(note.content)}</p>
+              </article>
+            `,
+          )
+          .join('')}
+      </div>
+    `;
+  }
+
   function renderAgentOptions(ticket) {
     const selectedAgent = ticket.assigneeId || '';
     const options = [
@@ -385,10 +508,12 @@
     elements.ticketDialog.showModal();
     let ticket;
     let activity;
+    let notes;
     try {
-      [ticket, activity] = await Promise.all([
+      [ticket, activity, notes] = await Promise.all([
         api(`/tickets/${encodeURIComponent(ticketId)}`),
         api(`/tickets/${encodeURIComponent(ticketId)}/activity`),
+        api(`/tickets/${encodeURIComponent(ticketId)}/notes`),
       ]);
     } catch (error) {
       const message =
@@ -480,6 +605,28 @@
           <div class="classification-row">
             <span>Intake mode</span><strong>${ticket.isFallback ? 'Fallback' : 'ML service'}</strong>
           </div>
+        </section>
+        <section class="detail-section detail-section-full">
+          <div class="notes-section-heading">
+            <div>
+              <h3>Internal team notes</h3>
+              <p>Private working notes for support staff; not a customer reply.</p>
+            </div>
+            <span class="note-count">${notes.length}</span>
+          </div>
+          ${renderNotes(notes)}
+          <form id="note-form" data-ticket-id="${escapeHtml(ticket.id)}">
+            <label for="note-content">Add a private note</label>
+            <textarea
+              id="note-content"
+              name="content"
+              maxlength="5000"
+              rows="3"
+              required
+              placeholder="Record an investigation update or next step..."
+            ></textarea>
+            <button class="button button-quiet" type="submit">Add internal note</button>
+          </form>
         </section>
         <section class="detail-section detail-section-full">
           <h3>Activity history</h3>
@@ -630,6 +777,21 @@
           'Category correction saved.',
         ),
       );
+    } else if (form.id === 'note-form') {
+      run(async () => {
+        const ticketId = form.dataset.ticketId;
+        setFormBusy(form, true);
+        try {
+          await api(`/tickets/${encodeURIComponent(ticketId)}/notes`, {
+            method: 'POST',
+            body: { content: formData.get('content') },
+          });
+          await openTicket(ticketId);
+          showToast('Private note added to the ticket.');
+        } finally {
+          setFormBusy(form, false);
+        }
+      });
     }
   });
 
@@ -643,6 +805,64 @@
     const ticketButton = event.target.closest('[data-open-ticket]');
     if (ticketButton) {
       run(() => openTicket(ticketButton.dataset.openTicket));
+      return;
+    }
+    const agentButton = event.target.closest('[data-toggle-agent]');
+    if (agentButton) {
+      const nextActive = agentButton.dataset.nextActive === 'true';
+      run(async () => {
+        await api(`/agents/${encodeURIComponent(agentButton.dataset.toggleAgent)}`, {
+          method: 'PATCH',
+          body: { isActive: nextActive },
+        });
+        await Promise.all([loadTeam(), loadDashboard()]);
+        showToast(
+          nextActive
+            ? 'Agent is available for new assignments.'
+            : 'Agent removed from new assignments.',
+        );
+      });
+    }
+  });
+
+  document.querySelectorAll('[data-view]').forEach((button) => {
+    button.addEventListener('click', () => switchView(button.dataset.view));
+  });
+
+  document.getElementById('invite-agent-button').addEventListener('click', () => {
+    elements.inviteError.hidden = true;
+    elements.inviteDialog.showModal();
+  });
+
+  document.getElementById('refresh-team-button').addEventListener('click', () => {
+    run(loadTeam);
+  });
+
+  elements.inviteForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submitButton = elements.inviteForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
+    elements.inviteError.hidden = true;
+    const formData = new FormData(elements.inviteForm);
+    try {
+      await api('/auth/members', {
+        method: 'POST',
+        body: {
+          displayName: formData.get('displayName'),
+          email: formData.get('email'),
+          password: formData.get('password'),
+        },
+      });
+      elements.inviteDialog.close();
+      elements.inviteForm.reset();
+      await Promise.all([loadTeam(), loadDashboard()]);
+      showToast('Agent account created in this workspace.');
+    } catch (error) {
+      elements.inviteError.textContent =
+        error instanceof Error ? error.message : 'Could not create agent account.';
+      elements.inviteError.hidden = false;
+    } finally {
+      submitButton.disabled = false;
     }
   });
 
@@ -710,6 +930,8 @@
     try {
       const user = await api('/auth/me');
       showWorkspace(user);
+      document.getElementById('invite-agent-button').hidden =
+        user.role !== 'ADMIN';
       await loadDashboard();
     } catch (error) {
       if (state.token) {

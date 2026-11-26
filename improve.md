@@ -1,17 +1,12 @@
 # TicketIQ — Backend Improvement Roadmap
 
-Dokumen ini mencatat rencana pengembangan logic backend TicketIQ agar
-berkembang dari API klasifikasi tiket menjadi mini-SaaS support inbox yang
-realistis dan mudah didemokan.
+Dokumen ini mencatat pengembangan TicketIQ dari API klasifikasi menjadi
+mini-SaaS support inbox yang realistis dan mudah didemokan.
 
-Fokus tahap ini adalah **fitur bisnis dan API**, bukan tampilan frontend.
-Endpoint dapat diuji lewat Swagger. Frontend dibuat setelah alur backend
-matang.
-
-> **Status:** tahap 1–5 telah diimplementasikan pada backend. Acceptance test
-> mencakup workflow, queue, koreksi category, SLA, autentikasi, role, dan
-> isolasi workspace. Demo ML live tetap memerlukan artefak DistilBERT yang tidak
-> disimpan di Git.
+> **Status:** backend tahap 1–5 dan dashboard statis satu-origin sudah tersedia.
+> UI mencakup inbox, filter, detail, workflow tiket, catatan internal, dan
+> pengelolaan agent. Langkah berikutnya adalah menguji satu demo browser utuh
+> dengan service nyata dan menyiapkan distribusi checkpoint DistilBERT.
 
 ## Gambaran produk
 
@@ -217,8 +212,10 @@ atau dipublikasikan.
 2. [x] Pencarian/filter/pagination + ringkasan antrean.
 3. [x] Koreksi hasil ML, lalu SLA sederhana.
 4. [x] Workspace, autentikasi, role, dan pengujian isolasi tenant.
-5. Berikutnya: implementasikan frontend menggunakan API dan alur yang sudah
-   diuji.
+5. [x] Buat dashboard statis yang menjelaskan produk dan mengekspos alur tiket
+   utama tanpa framework frontend tambahan.
+6. Berikutnya: browser e2e dengan PostgreSQL dan FastAPI nyata, lalu dokumentasi
+   cara mengambil model untuk checkout/deployment baru.
 
 ### Keputusan SLA yang sudah disepakati
 

@@ -28,6 +28,9 @@ ditulis; acceptance-nya juga harus dibuktikan.
 - Tahap workflow, queue, koreksi kategori, SLA, dan workspace/auth sudah
   diimplementasikan; verifikasi backend dilakukan dengan build, lint, unit, dan
   e2e test.
+- Dashboard browser statis satu-origin sudah tersedia melalui NestJS. Dashboard
+  menjelaskan konteks support inbox, alur triage, dan akses fitur berdasarkan
+  role. Catatan internal dapat ditambah dan dibaca melalui UI.
 - E2E memakai mock FastAPI. Demo klasifikasi langsung belum dapat dibuktikan
   pada checkout yang tidak memiliki artefak DistilBERT; jangan menjalankan ulang
   evaluasi test final yang sudah dikunci.
@@ -512,3 +515,6 @@ PRD lanjutan dianggap selesai jika:
 6. Tambahkan workspace/auth/role dan buktikan isolasi tenant sebelum
    deployment multi-tim.
 7. Setelah backend matang, gunakan kontrak API ini untuk membangun frontend.
+   **Selesai:** dashboard HTML/CSS/JavaScript statis disajikan oleh NestJS.
+8. Berikutnya: tambahkan browser end-to-end test terhadap alur demo dengan
+   service nyata, dokumentasikan distribusi model, dan siapkan deployment demo.

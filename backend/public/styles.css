@@ -1447,9 +1447,34 @@ kbd {
   }
 
   .workspace-label,
-  .side-nav,
   .sidebar-note {
     display: none;
+  }
+
+  .side-nav {
+    display: flex;
+    flex-direction: row;
+    margin: 0 8px 0 auto;
+    gap: 2px;
+  }
+
+  .side-link {
+    width: 38px;
+    min-height: 38px;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .side-link > span:not(.nav-icon) {
+    display: none;
+  }
+
+  .side-link[href="/api-docs"] {
+    display: none;
+  }
+
+  .nav-icon {
+    font-size: 19px;
   }
 
   .sidebar-bottom {
@@ -1635,5 +1660,546 @@ kbd {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+.side-link {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.login-card h1 {
+  max-width: 430px;
+  font-size: clamp(30px, 3.2vw, 39px);
+  line-height: 1.12;
+}
+
+.login-flow {
+  display: grid;
+  max-width: 520px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 37px;
+  padding-top: 17px;
+  border-top: 1px solid rgb(255 255 255 / 12%);
+  gap: 12px;
+}
+
+.login-flow-step {
+  display: grid;
+  gap: 5px;
+}
+
+.login-flow-step > span {
+  color: #a7afff;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: 1px;
+}
+
+.login-flow-step strong {
+  color: white;
+  font-size: 12px;
+}
+
+.login-flow-step small {
+  color: #aeb5c9;
+  font-size: 9px;
+  line-height: 1.45;
+}
+
+.app-view {
+  min-width: 0;
+}
+
+.workflow-banner {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.6fr);
+  align-items: center;
+  margin: -4px 0 20px;
+  padding: 17px 19px;
+  border: 1px solid #e1e4fb;
+  border-radius: 12px;
+  background:
+    radial-gradient(ellipse at 2% 5%, rgb(101 108 231 / 8%), transparent 42%),
+    #fff;
+  gap: 22px;
+}
+
+.workflow-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+}
+
+.workflow-mark {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  flex: 0 0 30px;
+  place-items: center;
+  border-radius: 9px;
+  background: #eff0ff;
+  color: #6268dc;
+  font-size: 14px;
+}
+
+.workflow-intro .eyebrow {
+  margin-bottom: 5px;
+  font-size: 8px;
+}
+
+.workflow-intro h2 {
+  margin: 0;
+  color: #303a50;
+  font-size: 12px;
+  letter-spacing: -0.1px;
+}
+
+.workflow-intro > div > p:last-child {
+  margin: 5px 0 0;
+  color: #8a94a8;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.workflow-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.workflow-step {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+.workflow-step-number {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 25px;
+  place-items: center;
+  border: 1px solid #e4e6f7;
+  border-radius: 50%;
+  background: #f7f7ff;
+  color: #666ce0;
+  font-size: 10px;
+  font-weight: 750;
+}
+
+.workflow-step > div {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.workflow-step strong {
+  color: #414c62;
+  font-size: 9px;
+}
+
+.workflow-step span:not(.workflow-step-number) {
+  color: #929caf;
+  font-size: 8px;
+  line-height: 1.4;
+}
+
+.workflow-arrow {
+  color: #b5bad1;
+  font-size: 14px;
+}
+
+.summary-grid {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.summary-card {
+  min-height: 111px;
+  padding: 13px;
+}
+
+.summary-label {
+  font-size: 10px;
+}
+
+.summary-value {
+  font-size: 23px;
+}
+
+.summary-caption {
+  font-size: 9px;
+}
+
+.icon-green {
+  background: #edf8f1;
+  color: #4a9661;
+}
+
+.icon-violet {
+  background: #f3efff;
+  color: #7a61ba;
+}
+
+.team-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 3px 0 19px;
+  gap: 18px;
+}
+
+.team-heading h2 {
+  margin: 0;
+  color: #222c41;
+  font-size: 25px;
+  letter-spacing: -0.8px;
+}
+
+.team-heading .muted {
+  max-width: 580px;
+  margin: 6px 0 0;
+}
+
+.team-context {
+  display: grid;
+  margin-bottom: 17px;
+  padding: 14px 17px;
+  border: 1px solid #e1e4fb;
+  border-radius: 10px;
+  background: #f7f7ff;
+  gap: 4px;
+}
+
+.team-context strong {
+  color: #454db2;
+  font-size: 11px;
+}
+
+.team-context span {
+  color: #747e96;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.team-panel .queue-heading {
+  padding-bottom: 15px;
+}
+
+.team-columns,
+.team-row {
+  display: grid;
+  grid-template-columns: minmax(180px, 1.5fr) minmax(110px, 0.9fr) minmax(170px, 1.2fr) minmax(145px, 0.9fr);
+  align-items: center;
+  column-gap: 15px;
+}
+
+.team-columns {
+  min-height: 36px;
+  padding: 0 21px;
+  border-top: 1px solid #f0f1f5;
+  border-bottom: 1px solid #f0f1f5;
+  background: #fafbfc;
+  color: #9aa3b3;
+  font-size: 9px;
+  font-weight: 720;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.team-row {
+  min-height: 69px;
+  padding: 10px 21px;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.team-row:last-child {
+  border-bottom: 0;
+}
+
+.team-agent {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.team-avatar {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  place-items: center;
+  border-radius: 50%;
+  background: #eff0ff;
+  color: #5c62d5;
+  font-size: 11px;
+  font-weight: 750;
+}
+
+.team-agent > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.team-agent strong {
+  overflow: hidden;
+  color: #39445a;
+  font-size: 10px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-agent small {
+  overflow: hidden;
+  color: #929caf;
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-account {
+  width: fit-content;
+  padding: 4px 7px;
+  border-radius: 6px;
+  font-size: 9px;
+}
+
+.account-enabled {
+  background: #eef1ff;
+  color: #5962c4;
+}
+
+.account-directory {
+  background: #f2f3f6;
+  color: #788296;
+}
+
+.team-state {
+  display: flex;
+  align-items: center;
+  color: #67738a;
+  font-size: 9px;
+  gap: 7px;
+}
+
+.team-state > span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #54b77b;
+}
+
+.agent-inactive > span {
+  background: #c3c9d4;
+}
+
+.team-action .button {
+  min-height: 30px;
+  padding: 0 9px;
+  font-size: 9px;
+}
+
+.team-action .muted {
+  font-size: 9px;
+}
+
+.notes-section-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.notes-section-heading h3 {
+  margin-bottom: 5px;
+}
+
+.notes-section-heading p {
+  margin: 0;
+  color: #8d97aa;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.note-count {
+  min-width: 22px;
+  padding: 4px 7px;
+  border-radius: 10px;
+  background: #f0f1ff;
+  color: #6268dc;
+  font-size: 9px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.notes-empty {
+  margin: 14px 0;
+  color: #8d97aa;
+  font-size: 10px;
+}
+
+.note-list {
+  display: grid;
+  margin: 12px 0;
+  gap: 8px;
+}
+
+.internal-note {
+  padding: 11px 12px;
+  border: 1px solid #ebeef4;
+  border-radius: 8px;
+  background: #fafbfc;
+}
+
+.internal-note-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.internal-note-heading strong {
+  color: #4e5a70;
+  font-size: 9px;
+}
+
+.internal-note-heading time {
+  color: #9aa3b3;
+  font-size: 9px;
+}
+
+.internal-note p {
+  margin: 7px 0 0;
+  color: #667187;
+  font-size: 10px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#note-form label {
+  display: block;
+  margin: 10px 0 6px;
+  color: #3a455b;
+  font-size: 10px;
+  font-weight: 680;
+}
+
+#note-form textarea {
+  width: 100%;
+  min-height: 75px;
+  padding: 10px 11px;
+  border: 1px solid #dfe3ed;
+  border-radius: 8px;
+  outline: 0;
+  font: inherit;
+  font-size: 10px;
+  resize: vertical;
+}
+
+#note-form .button {
+  min-height: 32px;
+  margin-top: 7px;
+  font-size: 9px;
+}
+
+.filter-select select {
+  max-width: 165px;
+}
+
+@media (max-width: 1200px) {
+  .summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .workflow-banner {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+}
+
+@media (max-width: 900px) {
+  .team-columns,
+  .team-row {
+    grid-template-columns: minmax(150px, 1.4fr) minmax(100px, 0.9fr) minmax(140px, 1.1fr);
+  }
+
+  .team-columns > :nth-child(4),
+  .team-row > :nth-child(4) {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .login-card h1 {
+    font-size: 31px;
+  }
+
+  .workflow-banner {
+    padding: 14px;
+  }
+
+  .workflow-steps {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .workflow-arrow {
+    display: none;
+  }
+
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .team-heading {
+    align-items: flex-start;
+  }
+
+  .team-heading h2 {
+    font-size: 22px;
+  }
+
+  .team-heading .button {
+    min-height: 33px;
+    padding: 0 8px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .team-columns {
+    display: none;
+  }
+
+  .team-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding: 12px 14px;
+    row-gap: 8px;
+  }
+
+  .team-row > :nth-child(1) {
+    grid-column: 1 / -1;
+  }
+
+  .team-row > :nth-child(2) {
+    grid-column: 1;
+  }
+
+  .team-row > :nth-child(3) {
+    grid-column: 2;
+    grid-row: 2;
+    justify-self: end;
+  }
+
+  .team-row > :nth-child(4) {
+    display: none;
   }
 }

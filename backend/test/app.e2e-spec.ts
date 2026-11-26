@@ -399,6 +399,18 @@ describe('Ticket API (e2e)', () => {
         );
       });
 
+    await request(app.getHttpServer())
+      .get(`/tickets/${ticketId}/notes`)
+      .expect(200)
+      .expect(({ body }) => {
+        expect(body).toEqual([
+          expect.objectContaining({
+            content: 'Reviewed the payment provider response.',
+            authorName: 'E2E Admin',
+          }),
+        ]);
+      });
+
     for (const status of ['IN_PROGRESS', 'RESOLVED', 'IN_PROGRESS']) {
       await request(app.getHttpServer())
         .patch(`/tickets/${ticketId}/status`)
